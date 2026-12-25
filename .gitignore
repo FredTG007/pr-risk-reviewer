@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+proof/
+pr-risk-out/
+.claude_*
+*.log
+.DS_Store
