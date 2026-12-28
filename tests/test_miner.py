@@ -82,3 +82,14 @@ def test_mine_multiple_repos(sample_repo, big_repo):
     suite = mine([sample_repo["path"], big_repo["path"]])
     assert [r["name"] for r in suite["repos"]] == ["sample", "big"]
     assert {c["repo"] for c in suite["cases"]} >= {"sample"}
+
+
+def test_auto_window_censors_all_negatives_when_repo_has_no_fixes(big_repo):
+    # big_repo has no fix / revert commits, so no clean commit can be observed to
+    # have "never been fixed": with min_window="auto" none may become a negative.
+    cases, stats = mine_repo(big_repo["path"])
+    assert [c for c in cases if c["kind"] == "clean"] == []
+    assert stats["skipped"].get("censored_recent_negative", 0) == 2
+    # An explicit integer window still opts back in.
+    cases0, _ = mine_repo(big_repo["path"], min_window=0)
+    assert {c["sha"] for c in cases0} == {big_repo["base"], big_repo["head"]}
