@@ -1,30 +1,38 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pr-risk-reviewer"
-version = "1.0.0"
+version = "0.1.0"
 description = "Agent PR Risk & Eval Hill-Climber: mine bug history into evals, score massive agent PRs by blast radius, tune review rules, inspect in an offline HTML workbench."
 readme = "README.md"
-requires-python = ">=3.11"
-license = { text = "MIT" }
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Fred Osei-Adu" }]
 keywords = ["code-review", "risk", "git", "eval", "szz", "ai-agents", "pull-request"]
 classifiers = [
-  "License :: OSI Approved :: MIT License",
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
-  "Environment :: Console",
   "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Version Control :: Git",
 ]
 dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/FredTG007/pr-risk-reviewer"
 Repository = "https://github.com/FredTG007/pr-risk-reviewer"
+Issues = "https://github.com/FredTG007/pr-risk-reviewer/issues"
+Changelog = "https://github.com/FredTG007/pr-risk-reviewer/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

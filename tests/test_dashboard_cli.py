@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from pr_risk_reviewer import __version__
 from pr_risk_reviewer.cli import main
 from pr_risk_reviewer.dashboard import render_dashboard
 from pr_risk_reviewer.scorer import review_patch
@@ -110,7 +111,7 @@ def test_cli_errors(tmp_path, capsys):
 def test_module_entry_point_and_version():
     root = Path(__file__).resolve().parents[1]
     out = subprocess.run([sys.executable, "-m", "pr_risk_reviewer", "--version"], cwd=root, capture_output=True, text=True)
-    assert out.returncode == 0 and "pr-risk-reviewer 1.0.0" in out.stdout
+    assert out.returncode == 0 and f"pr-risk-reviewer {__version__}" in out.stdout
     helptext = subprocess.run([sys.executable, "-m", "pr_risk_reviewer", "--help"], cwd=root, capture_output=True, text=True).stdout
     for cmd in ("mine", "review", "hillclimb", "report", "pipeline"):
         assert cmd in helptext

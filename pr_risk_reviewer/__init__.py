@@ -6,6 +6,6 @@ weights against real historical bugs, and inspect everything in a single-file HT
 workbench. Pure Python standard library.
 """
 
-__version__ = "1.0.0"
+__version__ = "0.1.0"
 
 __all__ = ["__version__"]

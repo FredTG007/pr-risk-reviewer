@@ -2,7 +2,7 @@
 
 **Review the 5% of a 5,000-line agent PR that can actually hurt you, and prove your review rules work on your repo's own bug history.**
 
-`pr-risk-reviewer` is a pure-Python (stdlib-only, 3.11+) tool that:
+`pr-risk-reviewer` is a pure-Python (stdlib-only, Python 3.10+) tool that:
 
 1. **`mine`**: scans a repo's history (strictly read-only) for bug-fix / revert commits, traces them back to the commits that *introduced* the bug (SZZ-style blame), adds right-censoring-aware clean control commits, and writes a regression benchmark `eval_suite.json`.
 2. **`review`**: scores any diff, commit range, or raw 1,000+ line agent PR patch. Every hunk is clustered into one of 9 semantic domains and given an explainable 0–100 blast-radius score, then triaged as `MUST_REVIEW`, `SPOT_CHECK` or `AUTO_SAFE` with a concrete rationale.
