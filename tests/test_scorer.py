@@ -162,3 +162,52 @@ def test_test_gap_signal():
     assert gap["signals"]["test_gap"] == 1.0
     assert covered["signals"]["test_gap"] == 0.0
     assert covered["details"]["related_tests"] == ["tests/test_session.py"]
+
+
+SERIES_PATCH = """From 1111111111111111111111111111111111111111 Mon Sep 17 00:00:00 2001
+Subject: [PATCH 1/2] Add branch
+
+---
+ a.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/a.py b/a.py
+--- a/a.py
++++ b/a.py
+@@ -1,2 +1,4 @@
+ def a():
++    if x:
++        return 2
+     return 1
+--
+2.43.0
+
+From 2222222222222222222222222222222222222222 Mon Sep 17 00:00:00 2001
+Subject: [PATCH 2/2] Tune a
+
+---
+ a.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/a.py b/a.py
+--- a/a.py
++++ b/a.py
+@@ -2,3 +2,3 @@ def a():
+     if x:
+         return 2
+-    return 1
++    return 5
+--
+2.43.0
+"""
+
+
+def test_patch_series_file_rows_list_only_their_own_hunks():
+    # A multi-commit ``git format-patch`` series touches a.py twice; each file row
+    # must reference only the hunks of its own section, not every a.py hunk.
+    result = review_patch(SERIES_PATCH)
+    rows = [f for f in result["files"] if f["path"] == "a.py"]
+    assert len(rows) == 2
+    listed = [h for r in rows for h in r["hunks"]]
+    assert sorted(listed) == sorted(h["id"] for h in result["hunks"])
+    assert len(listed) == len(set(listed)) == 2
