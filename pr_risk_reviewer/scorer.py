@@ -181,12 +181,12 @@ def build_result(
             "mean_score": round(sum(s.score for s in hs) / len(hs), 2),
             "must_review": sum(1 for s in hs if s.tier == "MUST_REVIEW"),
         }
-    by_file: dict[str, list[ScoredHunk]] = defaultdict(list)
-    for s in scored:
-        by_file[s.file].append(s)
+    # Key by hunk identity, not path: a ``git format-patch`` series can contain several
+    # sections for the same path, and each file row must list only its own hunks.
+    by_hunk: dict[int, ScoredHunk] = {id(s.hunk): s for s in scored}
     file_rows: list[dict[str, Any]] = []
     for fd in files:
-        hs = by_file.get(fd.path, [])
+        hs = [by_hunk[id(h)] for h in fd.hunks if id(h) in by_hunk]
         if hs:
             dom_lines: dict[str, int] = defaultdict(int)
             for s in hs:
