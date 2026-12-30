@@ -125,7 +125,11 @@ def mine_repo(
                 reverted[target] = c.sha
 
     fix_indices = [order[sha] for sha in msg_kind]
-    last_fix_index = max(fix_indices) if (fix_indices and min_window == "auto") else len(commits)
+    if min_window == "auto":
+        # No fix/revert at all => "never fixed" is unobservable for every commit: censor them all.
+        last_fix_index = max(fix_indices, default=-1)
+    else:
+        last_fix_index = len(commits)
     window = 0 if min_window == "auto" else int(min_window)
 
     diffs: dict[str, list[FileDiff]] = {}
